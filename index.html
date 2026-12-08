@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTS</title>
+<meta name="description" content="ROOTS : apprends les langues de tes racines, 3 minutes par jour.">
+<meta name="theme-color" content="#0f5a43">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ROOTS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday learning, warm and encouraging
+   IDEA a root that grows lesson after lesson, like a learner's path on a driving-code app
+   PICTURE the lesson path as a growing root with round nodes
+   COLOUR white ground, deep baobab green bands, sun yellow accent, terracotta for mistakes
+   TYPE Lexend for everything, heavy for titles
+   LAYOUT one phone-width app column, tab bar at the bottom; centred on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1411);--ink:light-dark(#14221c,#eaf2ec);--soft:light-dark(#5b6b63,#9fb2a8);--line:light-dark(#e3e9e5,#22322b);--card:light-dark(#f3f7f4,#13201b);--green:light-dark(#0f5a43,#0b3f2f);--green2:light-dark(#178a64,#2fb585);--sun:#f5b301;--clay:light-dark(#c8462b,#ff7a5c);--ok:light-dark(#178a64,#3fcf96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:84px}
+.top{background:var(--green);color:#fff;padding:18px 16px 22px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.02em}
+.logo b{color:var(--sun)}
+.lang{background:rgb(255 255 255/.14);border-radius:999px;padding:6px 14px;font-weight:600}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stat{background:rgb(255 255 255/.12);border-radius:14px;padding:8px 12px;font-size:14px}
+.stat strong{font-size:20px;display:block;line-height:1.1}
+main{padding:16px;flex:1}
+.sec{margin:22px 0 10px;font-size:20px;font-weight:700}
+.card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.daily{background:var(--sun);color:#14221c;border:0;display:flex;gap:14px;align-items:center;width:100%;text-align:left;border-radius:20px;padding:16px}
+.daily .ring{flex:none;width:58px;height:58px;border-radius:50%;background:#14221c;color:var(--sun);display:grid;place-items:center;font-weight:800;font-size:18px}
+.daily h3{font-size:20px}.daily p{margin:2px 0 0;font-size:14px}
+.path{position:relative;padding:8px 0}
+.path::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:6px;margin-left:-3px;background:repeating-linear-gradient(var(--green2) 0 14px,transparent 14px 22px);border-radius:3px;opacity:.5}
+.node{position:relative;display:flex;align-items:center;gap:12px;width:62%;margin:14px 0}
+.node:nth-child(odd){margin-left:0}.node:nth-child(even){margin-left:38%;flex-direction:row-reverse;text-align:right}
+.dot{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;background:var(--green2);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--green2) 60%,#000)}
+.node.done .dot{background:var(--sun);color:#14221c;box-shadow:0 5px 0 #b07f00}
+.node.lock .dot{background:var(--line);color:var(--soft);box-shadow:none}
+.node .t{font-weight:600;font-size:15px;line-height:1.25}.node .s{font-size:13px;color:var(--soft)}
+.anec{border-left:6px solid var(--clay)}
+.anec small{color:var(--clay);font-weight:600}
+.anec p{margin:6px 0 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}
+.tabs button{padding:8px 2px;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button.on{color:var(--green2);font-weight:700}
+.tabs svg{width:24px;height:24px}
+</style>
+<div class="app">
+<header class="top">
+  <div class="toprow"><div class="logo">ROO<b>T</b>S</div><button class="lang" id="langBtn">Wolof ▾</button></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="view"></main>
+</div>
+<nav class="tabs"><div>
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11M12 11c-3 0-6-2-6-6 4 0 6 2 6 6Zm0 0c3 0 6-2 6-6-4 0-6 2-6 6ZM8 21h8"/></svg>Parcours</button>
+  <button data-tab="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Racines du jour</button>
+  <button data-tab="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2 2 5-5M8 17h8"/></svg>Examen</button>
+  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Suivi</button>
+</div></nav>
+
+<style>
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--green2);border-radius:6px;transition:width .3s}
+.qhead{display:flex;align-items:center;gap:10px}
+.qhead .x{font-size:22px;width:44px}
+.qhead .bar{flex:1;margin:0}
+.kind{font-size:14px;font-weight:600;color:var(--green2);margin:18px 0 6px}
+.q{font-size:22px;font-weight:600;margin-bottom:16px;line-height:1.3}
+.word{text-align:center;padding:28px 16px}
+.word .w{font-size:clamp(30px,9vw,42px);font-weight:800;color:var(--green2)}
+.word .p{font-size:17px;color:var(--soft);margin-top:4px}
+.word .f{font-size:20px;margin-top:14px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:12px 16px;text-align:left;background:var(--bg);font-weight:500}
+.opt.sel{border-color:var(--green2);background:color-mix(in srgb,var(--green2) 10%,var(--bg))}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.opt.bad{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 14%,var(--bg))}
+.opt:disabled{cursor:default}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cols .opt{text-align:center}
+.cols .opt.gone{opacity:.3}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.answer{border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.tile{border:2px solid var(--line);border-radius:12px;padding:6px 14px;background:var(--bg);font-weight:600}
+input.txt{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;margin-top:18px;border-radius:16px;padding:14px;font-weight:700;font-size:17px;background:var(--green2);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--green2) 60%,#000)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0));animation:up .2s ease-out}
+.fb>div{max-width:520px;margin:0 auto}
+.fb.okk{background:color-mix(in srgb,var(--ok) 22%,var(--bg));border-top:3px solid var(--ok)}
+.fb.ko{background:color-mix(in srgb,var(--clay) 18%,var(--bg));border-top:3px solid var(--clay)}
+.fb h3{font-size:20px}.fb p{margin:6px 0 0}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.note{background:var(--card);border-radius:16px;padding:12px 14px;font-size:15px;margin-top:14px}
+.recap{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.recap li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.recap b{color:var(--green2)}
+.big{font-size:56px;font-weight:800;color:var(--green2);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.chip.on{background:var(--green2);border-color:var(--green2);color:#fff;font-weight:700}
+.sheet{position:fixed;inset:0;z-index:9;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px 16px 28px;max-height:80%;overflow:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:10;font-size:14px;max-width:90%}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.grid2 .card strong{font-size:28px;display:block;color:var(--green2)}
+.sample{font-size:13px;color:var(--soft);margin-top:24px}
+</style>
+
+<script>
+{
+const LANGS=["Wolof","Bambara","Peul","Haoussa","Yoruba","Igbo","Twi","Éwé","Fon","Soninké","Dioula","Baoulé","Mooré","Lingala","Kikongo","Sango","Douala","Fang","Swahili","Amharique","Oromo","Somali","Zoulou","Xhosa","Shona","Malgache","Comorien","Shimaoré","Kabyle","Darija marocaine","Darija algérienne","Créole martiniquais","Créole guadeloupéen","Créole guyanais","Créole réunionnais","Créole haïtien"];
+const LESSONS=[
+ {id:1,title:"Dire bonjour",goal:"Saluer, demander comment ça va, remercier",note:"Au Sénégal, se saluer prend du temps : on demande aussi des nouvelles de la famille, et répondre trop vite peut paraître impoli.",
+  words:[["Salaam aleekum","sa-lam a-lé-koum","Bonjour (la paix soit sur toi)"],["Maleekum salaam","ma-lé-koum sa-lam","Réponse : bonjour à toi aussi"],["Na nga def ?","na nga dèf","Comment vas-tu ?"],["Maa ngi fi rekk","ma n-gui fi rèk","Ça va (je suis là, tout simplement)"],["Jàmm nga am ?","djam nga am","Tu es en paix ? (ça va ?)"],["Jàmm rekk","djam rèk","La paix seulement (tout va bien)"],["Jërëjëf","djeu-reu-djeuf","Merci"]],
+  ex:[
+   {t:"qcm",q:"Quelqu'un te dit « Salaam aleekum ». Tu réponds :",o:["Jërëjëf","Maleekum salaam","Na nga def ?"],a:1,why:"« Maleekum salaam » est la réponse consacrée à « Salaam aleekum »."},
+   {t:"fill",q:"« Jàmm nga am ? » → « Jàmm ___ »",a:["rekk"],why:"« Jàmm rekk » : la paix seulement, tout va bien."},
+   {t:"match",q:"Associe chaque mot à sa traduction",p:[["Merci","Jërëjëf"],["Comment vas-tu ?","Na nga def ?"],["Ça va","Maa ngi fi rekk"]],why:"Trois expressions à connaître par cœur pour toute salutation."},
+   {t:"order",q:"Écris « Ça va » en remettant les mots dans l'ordre",w:["fi","Maa","rekk","ngi"],a:"Maa ngi fi rekk",why:"Mot à mot : « je suis ici, seulement »."},
+   {t:"write",q:"Traduis : « Merci »",a:["Jërëjëf"],why:"« Jërëjëf » se prononce djeu-reu-djeuf."},
+   {t:"qcm",case:1,q:"Tu arrives chez la tante d'un ami. Elle te dit « Na nga def ? ». Que réponds-tu ?",o:["Maa ngi fi rekk","Salaam aleekum","Jàmm nga am ?"],a:0,why:"Elle demande comment tu vas : tu réponds « Maa ngi fi rekk », puis tu peux lui retourner la question."}]},
+ {id:2,title:"Se présenter",goal:"Dire son nom et d'où l'on vient",note:"« tudd » veut dire s'appeler et « joge » venir de. La tournure « Maa ngi… » sert dans les deux phrases.",
+  words:[["Naka nga tudd ?","na-ka nga toudd","Comment tu t'appelles ?"],["Maa ngi tudd Awa","ma n-gui toudd A-wa","Je m'appelle Awa"],["Awa laa tudd","A-wa la toudd","Moi, c'est Awa"],["Fan nga joge ?","fann nga djo-guè","D'où viens-tu ?"],["Maa ngi joge Senegaal","ma n-gui djo-guè Sé-né-gal","Je viens du Sénégal"],["Yow nag ?","yow nag","Et toi ?"]],
+  ex:[
+   {t:"qcm",q:"Pour demander le nom de quelqu'un, tu dis :",o:["Fan nga joge ?","Naka nga tudd ?","Na nga def ?"],a:1,why:"« tudd » = s'appeler. « Fan nga joge ? » demande d'où l'on vient."},
+   {t:"fill",q:"« Maa ngi ___ Moussa » → Je m'appelle Moussa",a:["tudd"],why:"« Maa ngi tudd » + prénom."},
+   {t:"match",q:"Associe chaque phrase à sa traduction",p:[["D'où viens-tu ?","Fan nga joge ?"],["Et toi ?","Yow nag ?"],["Comment tu t'appelles ?","Naka nga tudd ?"]],why:"Les trois questions de base pour faire connaissance."},
+   {t:"order",q:"Écris « Je viens du Sénégal »",w:["joge","Maa","Senegaal","ngi"],a:"Maa ngi joge Senegaal",why:"Même début que « Maa ngi tudd » : Maa ngi + verbe."},
+   {t:"write",q:"Traduis, forme courte : « Moi, c'est Fatou »",a:["Fatou laa tudd"],why:"Prénom + « laa tudd » met l'accent sur ton nom."},
+   {t:"qcm",case:1,q:"À un mariage, un cousin te demande « Naka nga tudd ? ». Tu t'appelles Ibrahima. Tu réponds :",o:["Ibrahima laa tudd","Maa ngi joge Ibrahima","Jàmm rekk"],a:0,why:"« Ibrahima laa tudd » : moi, c'est Ibrahima. Tu peux enchaîner avec « Yow nag ? »."}]},
+ {id:3,title:"Compter de 1 à 10",goal:"Lire et écrire les nombres de base",note:"Le wolof compte par 5 : de 6 à 9, on dit « cinq-un », « cinq-deux », « cinq-trois », « cinq-quatre ».",
+  words:[["benn","bèn","1"],["ñaar","gnaar","2"],["ñett","gnètt","3"],["ñeent","gnèènt","4"],["juróom","djou-rôm","5"],["juróom benn","djou-rôm bèn","6"],["juróom ñaar","djou-rôm gnaar","7"],["juróom ñett","djou-rôm gnètt","8"],["juróom ñeent","djou-rôm gnèènt","9"],["fukk","foukk","10"]],
+  ex:[
+   {t:"qcm",q:"Comment dit-on 3 ?",o:["ñaar","ñett","ñeent"],a:1,why:"ñaar = 2, ñett = 3, ñeent = 4."},
+   {t:"fill",q:"7 = juróom ___",a:["ñaar"],why:"7 = 5 + 2 = juróom ñaar."},
+   {t:"match",q:"Associe chaque nombre",p:[["1","benn"],["5","juróom"],["10","fukk"]],why:"Les trois repères du système : 1, 5 et 10."},
+   {t:"order",q:"Range du plus petit au plus grand",w:["fukk","ñaar","juróom","benn"],a:"benn ñaar juróom fukk",why:"1, 2, 5, 10."},
+   {t:"write",q:"Écris le chiffre : « juróom ñeent »",a:["9"],why:"juróom (5) + ñeent (4) = 9."},
+   {t:"qcm",case:1,q:"Au marché, la vendeuse te dit qu'il reste « juróom ñett » mangues. Combien y en a-t-il ?",o:["6","8","13"],a:1,why:"juróom ñett = 5 + 3 = 8."}]}
+];
+const LOCKED=["La famille","Oui, non, s'il te plaît","Au marché","Les moments de la journée","Dire au revoir et bilan"];
+const FACTS=[
+ ["Sénégal","Le wolof sert de langue commune à la plupart des Sénégalais, bien au-delà de l'ethnie wolof elle-même."],
+ ["Sénégal","« Teranga » veut dire hospitalité en wolof. C'est aussi le surnom de l'équipe nationale de football : les Lions de la Teranga."],
+ ["Sénégal","L'île de Gorée, au large de Dakar, est inscrite au patrimoine mondial de l'UNESCO depuis 1978."],
+ ["Sénégal","Le lac Rose, près de Dakar, doit sa couleur à une micro-algue qui vit dans son eau très salée."]];
+
+const KEY="roots-v1";let S={done:{},best:0,streak:0,last:"",learned:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const V=document.getElementById("view");
+const dk=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const today=()=>dk(new Date());
+const yest=()=>{const d=new Date();return dk(new Date(d.getFullYear(),d.getMonth(),d.getDate()-1))};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
+const learnedCount=()=>LESSONS.filter(l=>S.done[l.id]).reduce((n,l)=>n+l.words.length,0);
+
+function stats(){document.getElementById("stats").innerHTML=
+ `<div class="stat"><strong>${S.streak}</strong>jours de suite</div><div class="stat"><strong>${learnedCount()}</strong>mots appris</div><div class="stat"><strong>${Object.keys(S.done).length}/8</strong>leçons</div>`}
+
+function home(){
+ const d=new Date();const f=FACTS[(d.getDate()+d.getMonth())%FACTS.length];
+ const nodes=LESSONS.map(l=>`<button class="node ${S.done[l.id]?"done":""}" data-l="${l.id}"><span class="dot">${S.done[l.id]?"✓":l.id}</span><span><span class="t">${l.title}</span><br><span class="s">${l.goal}</span></span></button>`).join("")
+  +LOCKED.map((t,i)=>`<button class="node lock" data-lock="1"><span class="dot">${i+4}</span><span><span class="t">${t}</span><br><span class="s">Bientôt</span></span></button>`).join("");
+ V.innerHTML=`<button class="daily" id="goDaily"><span class="ring">3 min</span><span><h3>Racines du jour</h3><p>${S.last===today()?"Fait aujourd'hui. Reviens demain !":"2 ou 3 mots, un mini-exercice, une révision."}</p></span></button>
+ <h2 class="sec">Niveau Découverte</h2><div class="path">${nodes}</div>
+ <h2 class="sec">Anecdote du jour</h2><div class="card anec"><small>${f[0]}</small><p>${f[1]}</p></div>
+ <p class="sample">Prototype : seul le wolof (leçons 1 à 3) est rempli pour l'instant.</p>`;
+ V.querySelector("#goDaily").onclick=()=>tab("daily");
+ V.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>lesson(LESSONS.find(l=>l.id==b.dataset.l)));
+ V.querySelectorAll("[data-lock]").forEach(b=>b.onclick=()=>toast("Cette leçon arrive bientôt."));
+}
+
+/* exercise engine: renders one exercise into el, calls done(correct) after feedback */
+function exercise(el,ex,done,opt={}){
+ const kinds={qcm:ex.case?"Cas pratique":"Choix multiple",fill:"Complète",match:"Associe",order:"Remets dans l'ordre",write:"Traduis"};
+ el.innerHTML=`<div class="kind">${kinds[ex.t]}</div><div class="q">${esc(ex.q)}</div><div id="zone"></div>`;
+ const Z=el.querySelector("#zone");
+ const finish=(ok,right)=>{
+  if(opt.silent){done(ok);return}
+  const fb=document.createElement("div");fb.className="fb "+(ok?"okk":"ko");
+  fb.innerHTML=`<div><h3>${ok?"Bien joué !":"Pas tout à fait"}</h3>${!ok&&right?`<p>Bonne réponse : <b>${esc(right)}</b></p>`:""}<p>${esc(ex.why||"")}</p>${opt.skip&&ok?`<button class="btn alt" id="skp">C'est facile, passer au récap</button>`:""}<button class="btn" id="cnt">Continuer</button></div>`;
+  document.body.appendChild(fb);
+  fb.querySelector("#cnt").onclick=()=>{fb.remove();done(ok)};
+  const k=fb.querySelector("#skp");if(k)k.onclick=()=>{fb.remove();done(ok,true)};
+ };
+ if(ex.t==="qcm"){
+  Z.innerHTML=`<div class="opts">${ex.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  Z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.i,ok=i===ex.a;Z.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+   if(!opt.silent){b.classList.add(ok?"good":"bad");Z.querySelector(`[data-i="${ex.a}"]`).classList.add("good")}else b.classList.add("sel");
+   setTimeout(()=>finish(ok,ex.o[ex.a]),opt.silent?250:0)})
+ }else if(ex.t==="fill"||ex.t==="write"){
+  Z.innerHTML=`<input class="txt" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse"><button class="btn" id="chk" disabled>Vérifier</button>`;
+  const I=Z.querySelector("#in"),C=Z.querySelector("#chk");
+  I.oninput=()=>C.disabled=!I.value.trim();
+  const go=()=>{if(!I.value.trim())return;I.disabled=C.disabled=true;finish(ex.a.some(a=>norm(a)===norm(I.value)),ex.a[0])};
+  C.onclick=go;I.onkeydown=e=>{if(e.key==="Enter")go()};I.focus();
+ }else if(ex.t==="match"){
+  const L=shuf(ex.p.map((p,i)=>[p[0],i])),R=shuf(ex.p.map((p,i)=>[p[1],i]));let pick=null,miss=0,left=ex.p.length;
+  Z.innerHTML=`<div class="cols"><div class="opts">${L.map(x=>`<button class="opt" data-s="l" data-i="${x[1]}">${esc(x[0])}</button>`).join("")}</div><div class="opts">${R.map(x=>`<button class="opt" data-s="r" data-i="${x[1]}">${esc(x[0])}</button>`).join("")}</div></div>`;
+  Z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   if(b.disabled)return;
+   if(!pick||pick.dataset.s===b.dataset.s){if(pick)pick.classList.remove("sel");pick=b;b.classList.add("sel");return}
+   if(pick.dataset.i===b.dataset.i){[pick,b].forEach(x=>{x.classList.remove("sel");x.classList.add("good","gone");x.disabled=true});left--;pick=null;if(!left)setTimeout(()=>finish(miss===0,""),300)}
+   else{miss++;const p=pick;[p,b].forEach(x=>x.classList.add("bad"));setTimeout(()=>[p,b].forEach(x=>x.classList.remove("bad","sel")),500);pick=null}
+  })
+ }else if(ex.t==="order"){
+  let ans=[];const pool=shuf(ex.w.map((w,i)=>[w,i]));
+  const draw=()=>{Z.innerHTML=`<div class="tiles answer">${ans.map((x,k)=>`<button class="tile" data-a="${k}">${esc(x[0])}</button>`).join("")}</div><div class="tiles">${pool.filter(x=>!ans.includes(x)).map(x=>`<button class="tile" data-p="${x[1]}">${esc(x[0])}</button>`).join("")}</div><button class="btn" id="chk" ${ans.length?"":"disabled"}>Vérifier</button>`;
+   Z.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{ans.splice(+b.dataset.a,1);draw()});
+   Z.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ans.push(pool.find(x=>x[1]==b.dataset.p));draw()});
+   Z.querySelector("#chk").onclick=()=>{Z.querySelectorAll("button").forEach(x=>x.disabled=true);finish(norm(ans.map(x=>x[0]).join(" "))===norm(ex.a),ex.a)}};
+  draw();
+ }
+}
+
+function shell(title,total,close){
+ V.innerHTML=`<div class="qhead"><button class="x" id="x" aria-label="Quitter">✕</button><div class="bar"><i id="pb" style="width:0"></i></div></div><div id="stage"></div>`;
+ V.querySelector("#x").onclick=close||(()=>tab("home"));
+ return{st:V.querySelector("#stage"),pb:n=>V.querySelector("#pb").style.width=Math.round(100*n/total)+"%"};
+}
+
+function lesson(l){
+ const total=l.words.length+l.ex.length+1;let step=0;const {st,pb}=shell(l.title,total);
+ let i=0,firstTry=0,run=0;
+ const learn=()=>{pb(step);const w=l.words[i];
+  st.innerHTML=`<div class="kind">Découvrir · ${i+1}/${l.words.length}</div><div class="card word"><div class="w">${esc(w[0])}</div><div class="p">se prononce : ${esc(w[1])}</div><div class="f">${esc(w[2])}</div></div>${i===l.words.length-1?`<div class="note">${esc(l.note)}</div>`:""}<button class="btn" id="nx">${i<l.words.length-1?"Mot suivant":"Je m'entraîne"}</button>`;
+  st.querySelector("#nx").onclick=()=>{step++;i++;i<l.words.length?learn():(i=0,practice())}};
+ const practice=()=>{pb(step);const ex=l.ex[i];
+  exercise(st,ex,(ok,skip)=>{step++;if(ok){firstTry++;run++}else run=0;
+   if(skip||++i>=l.ex.length)recap();else practice()},{skip:run>=2&&i<l.ex.length-2})};
+ const recap=()=>{pb(total);const was=S.done[l.id];S.done[l.id]=1;save();stats();
+  const next=LESSONS.find(x=>x.id===l.id+1);
+  st.innerHTML=`<h2 style="font-size:32px;margin-top:10px">Leçon terminée</h2><p>${firstTry} bonne${firstTry>1?"s":""} réponse${firstTry>1?"s":""} du premier coup. Ces mots reviendront dans tes Racines du jour.</p>
+  <div class="card"><div class="kind" style="margin-top:0">Retenir</div><ul class="recap">${l.words.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[2])}</span></li>`).join("")}</ul></div>
+  ${next&&firstTry>=l.ex.length?`<div class="note">Ça a l'air facile pour toi. Tu veux passer directement à « ${next.title} » ?</div><button class="btn" id="nl">Leçon suivante</button>`:""}
+  <button class="btn ${next&&firstTry>=l.ex.length?"alt":""}" id="hm">Retour au parcours</button>`;
+  st.querySelector("#hm").onclick=()=>tab("home");const nl=st.querySelector("#nl");if(nl)nl.onclick=()=>lesson(next)};
+ learn();
+}
+
+function vocabQ(pool,all){const w=pool[Math.floor(Math.random()*pool.length)],rev=Math.random()<.5;
+ const others=shuf(all.filter(x=>x!==w)).slice(0,2);const o=shuf([w,...others]);
+ return{t:"qcm",q:rev?`Que veut dire « ${w[0]} » ?`:`Comment dit-on « ${w[2]} » ?`,o:o.map(x=>rev?x[2]:x[0]),a:o.indexOf(w),why:`${w[0]} (${w[1]}) = ${w[2]}.`}}
+
+function daily(){
+ const done=LESSONS.filter(l=>S.done[l.id]);const src=done.length?done:[LESSONS[0]];
+ const all=src.flatMap(l=>l.words);const pick=shuf(all).slice(0,3);
+ const qs=[...pick.map(w=>vocabQ([w],all)),vocabQ(all,all)];
+ const total=pick.length+qs.length;let k=0;const {st,pb}=shell("Racines du jour",total);
+ const card=()=>{pb(k);const w=pick[k];st.innerHTML=`<div class="kind">Racines du jour · mot ${k+1}/${pick.length}</div><div class="card word"><div class="w">${esc(w[0])}</div><div class="p">se prononce : ${esc(w[1])}</div><div class="f">${esc(w[2])}</div></div><button class="btn" id="nx">${k<pick.length-1?"Suivant":"Mini-exercice"}</button>`;
+  st.querySelector("#nx").onclick=()=>{k++;k<pick.length?card():ask(0)}};
+ const ask=j=>{pb(pick.length+j);exercise(st,qs[j],()=>{j+1<qs.length?ask(j+1):end()})};
+ const end=()=>{pb(total);if(S.last!==today()){S.streak=S.last===yest()?S.streak+1:1;S.last=today();save();stats()}
+  st.innerHTML=`<div style="text-align:center;padding-top:20px"><div class="big">${S.streak}</div><p>jour${S.streak>1?"s":""} de suite. Tes racines poussent.</p></div><button class="btn" id="hm">Retour au parcours</button>`;
+  st.querySelector("#hm").onclick=()=>tab("home")};
+ card();
+}
+
+function exam(){
+ const done=LESSONS.filter(l=>S.done[l.id]);
+ if(!done.length){V.innerHTML=`<h2 class="sec">Examen blanc</h2><div class="card"><p style="margin:0">Termine au moins une leçon pour débloquer l'examen. Comme au code : 10 questions, et 8 bonnes réponses pour valider.</p></div><button class="btn" id="hm">Commencer la leçon 1</button>`;V.querySelector("#hm").onclick=()=>lesson(LESSONS[0]);return}
+ const all=done.flatMap(l=>l.words);
+ const qs=shuf([...shuf(done.flatMap(l=>l.ex.filter(e=>e.t==="qcm"))).slice(0,4)]);while(qs.length<10)qs.push(vocabQ(all,all));
+ const res=[];const {st,pb}=shell("Examen",10);
+ const ask=j=>{pb(j);exercise(st,qs[j],ok=>{res.push(ok);j+1<10?ask(j+1):end()},{silent:true});st.querySelector(".kind").textContent=`Question ${j+1}/10`};
+ const end=()=>{pb(10);const n=res.filter(Boolean).length;S.best=Math.max(S.best||0,n);save();
+  st.innerHTML=`<div style="text-align:center;padding-top:16px"><div class="big">${n}/10</div><p>${n>=8?"Niveau validé, bravo !":"Encore un peu d'entraînement : il faut 8 bonnes réponses."}</p></div>
+  <div class="card"><div class="kind" style="margin-top:0">Correction</div><ul class="recap">${qs.map((q,j)=>`<li><span>${esc(q.q)}</span><b style="color:${res[j]?"var(--ok)":"var(--clay)"}">${esc(q.o[q.a])}</b></li>`).join("")}</ul></div>
+  <button class="btn" id="re">Refaire un examen</button><button class="btn alt" id="hm">Retour au parcours</button>`;
+  st.querySelector("#re").onclick=exam;st.querySelector("#hm").onclick=()=>tab("home")};
+ ask(0);
+}
+
+function progress(){
+ const n=Object.keys(S.done).length;
+ V.innerHTML=`<h2 class="sec" style="margin-top:4px">Ton suivi en wolof</h2>
+ <div class="grid2"><div class="card"><strong>${S.streak}</strong>jours de suite</div><div class="card"><strong>${learnedCount()}</strong>mots appris</div><div class="card"><strong>${n}/8</strong>leçons terminées</div><div class="card"><strong>${S.best||0}/10</strong>meilleur examen</div></div>
+ <h2 class="sec">Niveau Découverte</h2><div class="bar"><i style="width:${Math.round(n/8*100)}%"></i></div>
+ <ul class="recap">${LESSONS.map(l=>`<li><span>${l.id}. ${l.title}</span><b>${S.done[l.id]?"Terminée":"À faire"}</b></li>`).join("")}${LOCKED.map((t,i)=>`<li><span>${i+4}. ${t}</span><span style="color:var(--soft)">Bientôt</span></li>`).join("")}</ul>
+ <button class="btn alt" id="rs">Remettre ma progression à zéro</button>`;
+ V.querySelector("#rs").onclick=()=>{S={done:{},best:0,streak:0,last:"",learned:0};save();stats();progress();toast("Progression remise à zéro.")};
+}
+
+function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+ document.querySelectorAll(".fb").forEach(x=>x.remove());window.scrollTo(0,0);
+ ({home,daily,exam,stats:progress})[t]()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+document.getElementById("langBtn").onclick=()=>{
+ const s=document.createElement("div");s.className="sheet";
+ s.innerHTML=`<div><h2 style="font-size:24px;margin-bottom:6px">Choisis ta langue</h2><p style="margin:0 0 14px;color:var(--soft)">36 langues prévues. Le wolof est ouvert, les autres arrivent.</p><div class="chips">${LANGS.map(l=>`<button class="chip ${l==="Wolof"?"on":""}">${l}</button>`).join("")}</div><button class="btn" id="cl">Fermer</button></div>`;
+ document.body.appendChild(s);
+ s.onclick=e=>{if(e.target===s||e.target.id==="cl")s.remove();else if(e.target.classList.contains("chip")&&!e.target.classList.contains("on"))toast(e.target.textContent+" : bientôt disponible.")};
+};
+
+stats();home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
