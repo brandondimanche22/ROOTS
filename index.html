@@ -15,12 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
 <style>
-/* VOICE everyday learning, warm and encouraging
-   IDEA a root that grows lesson after lesson, like a learner's path on a driving-code app
-   PICTURE the lesson path as a growing root with round nodes
-   COLOUR white ground, deep baobab green bands, sun yellow accent, terracotta for mistakes
-   TYPE Lexend for everything, heavy for titles
-   LAYOUT one phone-width app column, tab bar at the bottom; centred on wide screens */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1411);--ink:light-dark(#14221c,#eaf2ec);--soft:light-dark(#5b6b63,#9fb2a8);--line:light-dark(#e3e9e5,#22322b);--card:light-dark(#f3f7f4,#13201b);--green:light-dark(#0f5a43,#0b3f2f);--green2:light-dark(#178a64,#2fb585);--sun:#f5b301;--clay:light-dark(#c8462b,#ff7a5c);--ok:light-dark(#178a64,#3fcf96)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,10 +24,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-he
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
 .app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:84px}
 .top{background:var(--green);color:#fff;padding:18px 16px 22px}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -55,7 +45,6 @@ main{padding:16px;flex:1}
 .node:nth-child(odd){margin-left:0}.node:nth-child(even){margin-left:38%;flex-direction:row-reverse;text-align:right}
 .dot{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;background:var(--green2);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--green2) 60%,#000)}
 .node.done .dot{background:var(--sun);color:#14221c;box-shadow:0 5px 0 #b07f00}
-.node.lock .dot{background:var(--line);color:var(--soft);box-shadow:none}
 .node .t{font-weight:600;font-size:15px;line-height:1.25}.node .s{font-size:13px;color:var(--soft)}
 .anec{border-left:6px solid var(--clay)}
 .anec small{color:var(--clay);font-weight:600}
@@ -65,22 +54,6 @@ main{padding:16px;flex:1}
 .tabs button{padding:8px 2px;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button.on{color:var(--green2);font-weight:700}
 .tabs svg{width:24px;height:24px}
-</style>
-<div class="app">
-<header class="top">
-  <div class="toprow"><div class="logo">ROO<b>T</b>S</div><button class="lang" id="langBtn">Wolof ▾</button></div>
-  <div class="stats" id="stats"></div>
-</header>
-<main id="view"></main>
-</div>
-<nav class="tabs"><div>
-  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11M12 11c-3 0-6-2-6-6 4 0 6 2 6 6Zm0 0c3 0 6-2 6-6-4 0-6 2-6 6ZM8 21h8"/></svg>Parcours</button>
-  <button data-tab="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Racines du jour</button>
-  <button data-tab="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2 2 5-5M8 17h8"/></svg>Examen</button>
-  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Suivi</button>
-</div></nav>
-
-<style>
 .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 18px}
 .bar i{display:block;height:100%;background:var(--green2);border-radius:6px;transition:width .3s}
 .qhead{display:flex;align-items:center;gap:10px}
@@ -129,46 +102,27 @@ input.txt{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius
 .grid2 .card strong{font-size:28px;display:block;color:var(--green2)}
 .sample{font-size:13px;color:var(--soft);margin-top:24px}
 </style>
-
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="toprow"><div class="logo">ROO<b>T</b>S</div><button class="lang" id="langBtn">Wolof ▾</button></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="view"></main>
+</div>
+<nav class="tabs"><div>
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11M12 11c-3 0-6-2-6-6 4 0 6 2 6 6Zm0 0c3 0 6-2 6-6-4 0-6 2-6 6ZM8 21h8"/></svg>Parcours</button>
+  <button data-tab="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Racines du jour</button>
+  <button data-tab="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2 2 5-5M8 17h8"/></svg>Examen</button>
+  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Suivi</button>
+</div></nav>
 <script>
 {
-const LANGS=["Wolof","Bambara","Peul","Haoussa","Yoruba","Igbo","Twi","Éwé","Fon","Soninké","Dioula","Baoulé","Mooré","Lingala","Kikongo","Sango","Douala","Fang","Swahili","Amharique","Oromo","Somali","Zoulou","Xhosa","Shona","Malgache","Comorien","Shimaoré","Kabyle","Darija marocaine","Darija algérienne","Créole martiniquais","Créole guadeloupéen","Créole guyanais","Créole réunionnais","Créole haïtien"];
-const LESSONS=[
- {id:1,title:"Dire bonjour",goal:"Saluer, demander comment ça va, remercier",note:"Au Sénégal, se saluer prend du temps : on demande aussi des nouvelles de la famille, et répondre trop vite peut paraître impoli.",
-  words:[["Salaam aleekum","sa-lam a-lé-koum","Bonjour (la paix soit sur toi)"],["Maleekum salaam","ma-lé-koum sa-lam","Réponse : bonjour à toi aussi"],["Na nga def ?","na nga dèf","Comment vas-tu ?"],["Maa ngi fi rekk","ma n-gui fi rèk","Ça va (je suis là, tout simplement)"],["Jàmm nga am ?","djam nga am","Tu es en paix ? (ça va ?)"],["Jàmm rekk","djam rèk","La paix seulement (tout va bien)"],["Jërëjëf","djeu-reu-djeuf","Merci"]],
-  ex:[
-   {t:"qcm",q:"Quelqu'un te dit « Salaam aleekum ». Tu réponds :",o:["Jërëjëf","Maleekum salaam","Na nga def ?"],a:1,why:"« Maleekum salaam » est la réponse consacrée à « Salaam aleekum »."},
-   {t:"fill",q:"« Jàmm nga am ? » → « Jàmm ___ »",a:["rekk"],why:"« Jàmm rekk » : la paix seulement, tout va bien."},
-   {t:"match",q:"Associe chaque mot à sa traduction",p:[["Merci","Jërëjëf"],["Comment vas-tu ?","Na nga def ?"],["Ça va","Maa ngi fi rekk"]],why:"Trois expressions à connaître par cœur pour toute salutation."},
-   {t:"order",q:"Écris « Ça va » en remettant les mots dans l'ordre",w:["fi","Maa","rekk","ngi"],a:"Maa ngi fi rekk",why:"Mot à mot : « je suis ici, seulement »."},
-   {t:"write",q:"Traduis : « Merci »",a:["Jërëjëf"],why:"« Jërëjëf » se prononce djeu-reu-djeuf."},
-   {t:"qcm",case:1,q:"Tu arrives chez la tante d'un ami. Elle te dit « Na nga def ? ». Que réponds-tu ?",o:["Maa ngi fi rekk","Salaam aleekum","Jàmm nga am ?"],a:0,why:"Elle demande comment tu vas : tu réponds « Maa ngi fi rekk », puis tu peux lui retourner la question."}]},
- {id:2,title:"Se présenter",goal:"Dire son nom et d'où l'on vient",note:"« tudd » veut dire s'appeler et « joge » venir de. La tournure « Maa ngi… » sert dans les deux phrases.",
-  words:[["Naka nga tudd ?","na-ka nga toudd","Comment tu t'appelles ?"],["Maa ngi tudd Awa","ma n-gui toudd A-wa","Je m'appelle Awa"],["Awa laa tudd","A-wa la toudd","Moi, c'est Awa"],["Fan nga joge ?","fann nga djo-guè","D'où viens-tu ?"],["Maa ngi joge Senegaal","ma n-gui djo-guè Sé-né-gal","Je viens du Sénégal"],["Yow nag ?","yow nag","Et toi ?"]],
-  ex:[
-   {t:"qcm",q:"Pour demander le nom de quelqu'un, tu dis :",o:["Fan nga joge ?","Naka nga tudd ?","Na nga def ?"],a:1,why:"« tudd » = s'appeler. « Fan nga joge ? » demande d'où l'on vient."},
-   {t:"fill",q:"« Maa ngi ___ Moussa » → Je m'appelle Moussa",a:["tudd"],why:"« Maa ngi tudd » + prénom."},
-   {t:"match",q:"Associe chaque phrase à sa traduction",p:[["D'où viens-tu ?","Fan nga joge ?"],["Et toi ?","Yow nag ?"],["Comment tu t'appelles ?","Naka nga tudd ?"]],why:"Les trois questions de base pour faire connaissance."},
-   {t:"order",q:"Écris « Je viens du Sénégal »",w:["joge","Maa","Senegaal","ngi"],a:"Maa ngi joge Senegaal",why:"Même début que « Maa ngi tudd » : Maa ngi + verbe."},
-   {t:"write",q:"Traduis, forme courte : « Moi, c'est Fatou »",a:["Fatou laa tudd"],why:"Prénom + « laa tudd » met l'accent sur ton nom."},
-   {t:"qcm",case:1,q:"À un mariage, un cousin te demande « Naka nga tudd ? ». Tu t'appelles Ibrahima. Tu réponds :",o:["Ibrahima laa tudd","Maa ngi joge Ibrahima","Jàmm rekk"],a:0,why:"« Ibrahima laa tudd » : moi, c'est Ibrahima. Tu peux enchaîner avec « Yow nag ? »."}]},
- {id:3,title:"Compter de 1 à 10",goal:"Lire et écrire les nombres de base",note:"Le wolof compte par 5 : de 6 à 9, on dit « cinq-un », « cinq-deux », « cinq-trois », « cinq-quatre ».",
-  words:[["benn","bèn","1"],["ñaar","gnaar","2"],["ñett","gnètt","3"],["ñeent","gnèènt","4"],["juróom","djou-rôm","5"],["juróom benn","djou-rôm bèn","6"],["juróom ñaar","djou-rôm gnaar","7"],["juróom ñett","djou-rôm gnètt","8"],["juróom ñeent","djou-rôm gnèènt","9"],["fukk","foukk","10"]],
-  ex:[
-   {t:"qcm",q:"Comment dit-on 3 ?",o:["ñaar","ñett","ñeent"],a:1,why:"ñaar = 2, ñett = 3, ñeent = 4."},
-   {t:"fill",q:"7 = juróom ___",a:["ñaar"],why:"7 = 5 + 2 = juróom ñaar."},
-   {t:"match",q:"Associe chaque nombre",p:[["1","benn"],["5","juróom"],["10","fukk"]],why:"Les trois repères du système : 1, 5 et 10."},
-   {t:"order",q:"Range du plus petit au plus grand",w:["fukk","ñaar","juróom","benn"],a:"benn ñaar juróom fukk",why:"1, 2, 5, 10."},
-   {t:"write",q:"Écris le chiffre : « juróom ñeent »",a:["9"],why:"juróom (5) + ñeent (4) = 9."},
-   {t:"qcm",case:1,q:"Au marché, la vendeuse te dit qu'il reste « juróom ñett » mangues. Combien y en a-t-il ?",o:["6","8","13"],a:1,why:"juróom ñett = 5 + 3 = 8."}]}
-];
-const LOCKED=["La famille","Oui, non, s'il te plaît","Au marché","Les moments de la journée","Dire au revoir et bilan"];
-const FACTS=[
- ["Sénégal","Le wolof sert de langue commune à la plupart des Sénégalais, bien au-delà de l'ethnie wolof elle-même."],
- ["Sénégal","« Teranga » veut dire hospitalité en wolof. C'est aussi le surnom de l'équipe nationale de football : les Lions de la Teranga."],
- ["Sénégal","L'île de Gorée, au large de Dakar, est inscrite au patrimoine mondial de l'UNESCO depuis 1978."],
- ["Sénégal","Le lac Rose, près de Dakar, doit sa couleur à une micro-algue qui vit dans son eau très salée."]];
-
+let LANGS=[],LESSONS=[],LEVELS=[],LANG="Wolof";
+const FACTS={
+ "Wolof":[["Sénégal","Le wolof sert de langue commune à la plupart des Sénégalais, bien au-delà de l'ethnie wolof elle-même."],["Sénégal","« Teranga » veut dire hospitalité en wolof. C'est aussi le surnom de l'équipe nationale de football : les Lions de la Teranga."],["Sénégal","L'île de Gorée, au large de Dakar, est inscrite au patrimoine mondial de l'UNESCO depuis 1978."],["Sénégal","Le lac Rose, près de Dakar, doit sa couleur à une micro-algue qui vit dans son eau très salée."]],
+ "Lingala":[["RD Congo","Le lingala est l'une des quatre langues nationales de la RD Congo, avec le kikongo, le swahili et le tshiluba."],["Les deux Congo","La rumba congolaise est inscrite au patrimoine culturel immatériel de l'UNESCO depuis 2021."],["Les deux Congo","Kinshasa et Brazzaville, les capitales des deux Congo, se font face de part et d'autre du fleuve Congo."]]};
 const KEY="roots-v1";let S={done:{},best:0,streak:0,last:"",learned:0};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -180,25 +134,22 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
-const learnedCount=()=>LESSONS.filter(l=>S.done[l.id]).reduce((n,l)=>n+l.words.length,0);
-
+const K=l=>LANG+":"+l.id;
+const nDone=()=>LESSONS.filter(l=>S.done[K(l)]).length;
+const learnedCount=()=>LESSONS.filter(l=>S.done[K(l)]).reduce((n,l)=>n+l.words.length,0);
 function stats(){document.getElementById("stats").innerHTML=
- `<div class="stat"><strong>${S.streak}</strong>jours de suite</div><div class="stat"><strong>${learnedCount()}</strong>mots appris</div><div class="stat"><strong>${Object.keys(S.done).length}/8</strong>leçons</div>`}
-
+ `<div class="stat"><strong>${S.streak}</strong>jours de suite</div><div class="stat"><strong>${learnedCount()}</strong>mots appris</div><div class="stat"><strong>${nDone()}/${LESSONS.length}</strong>leçons</div>`}
 function home(){
- const d=new Date();const f=FACTS[(d.getDate()+d.getMonth())%FACTS.length];
- const nodes=LESSONS.map(l=>`<button class="node ${S.done[l.id]?"done":""}" data-l="${l.id}"><span class="dot">${S.done[l.id]?"✓":l.id}</span><span><span class="t">${l.title}</span><br><span class="s">${l.goal}</span></span></button>`).join("")
-  +LOCKED.map((t,i)=>`<button class="node lock" data-lock="1"><span class="dot">${i+4}</span><span><span class="t">${t}</span><br><span class="s">Bientôt</span></span></button>`).join("");
+ const d=new Date();const FL=FACTS[LANG]||[];const f=FL.length?FL[(d.getDate()+d.getMonth())%FL.length]:null;
+ const node=l=>`<button class="node ${S.done[K(l)]?"done":""}" data-l="${l.id}"><span class="dot">${S.done[K(l)]?"✓":l.id}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${esc(l.goal)}</span></span></button>`;
+ const lv=LEVELS.map(n=>n.lecons.length?`<h2 class="sec">Niveau ${esc(n.nom)} · ${n.lecons.length} leçon${n.lecons.length>1?"s":""}</h2><div class="path">${n.lecons.map(node).join("")}</div>`:`<h2 class="sec">Niveau ${esc(n.nom)}</h2><div class="card"><p style="margin:0">${esc(n.objectif)}. Bientôt disponible.</p></div>`).join("");
  V.innerHTML=`<button class="daily" id="goDaily"><span class="ring">3 min</span><span><h3>Racines du jour</h3><p>${S.last===today()?"Fait aujourd'hui. Reviens demain !":"2 ou 3 mots, un mini-exercice, une révision."}</p></span></button>
- <h2 class="sec">Niveau Découverte</h2><div class="path">${nodes}</div>
- <h2 class="sec">Anecdote du jour</h2><div class="card anec"><small>${f[0]}</small><p>${f[1]}</p></div>
- <p class="sample">Prototype : seul le wolof (leçons 1 à 3) est rempli pour l'instant.</p>`;
+ ${lv}
+ ${f?`<h2 class="sec">Anecdote du jour</h2><div class="card anec"><small>${esc(f[0])}</small><p>${esc(f[1])}</p></div>`:""}
+ <p class="sample">Version en construction : de nouvelles leçons arrivent régulièrement.</p>`;
  V.querySelector("#goDaily").onclick=()=>tab("daily");
  V.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>lesson(LESSONS.find(l=>l.id==b.dataset.l)));
- V.querySelectorAll("[data-lock]").forEach(b=>b.onclick=()=>toast("Cette leçon arrive bientôt."));
 }
-
-/* exercise engine: renders one exercise into el, calls done(correct) after feedback */
 function exercise(el,ex,done,opt={}){
  const kinds={qcm:ex.case?"Cas pratique":"Choix multiple",fill:"Complète",match:"Associe",order:"Remets dans l'ordre",write:"Traduis"};
  el.innerHTML=`<div class="kind">${kinds[ex.t]}</div><div class="q">${esc(ex.q)}</div><div id="zone"></div>`;
@@ -241,38 +192,43 @@ function exercise(el,ex,done,opt={}){
   draw();
  }
 }
-
 function shell(title,total,close){
  V.innerHTML=`<div class="qhead"><button class="x" id="x" aria-label="Quitter">✕</button><div class="bar"><i id="pb" style="width:0"></i></div></div><div id="stage"></div>`;
  V.querySelector("#x").onclick=close||(()=>tab("home"));
  return{st:V.querySelector("#stage"),pb:n=>V.querySelector("#pb").style.width=Math.round(100*n/total)+"%"};
 }
-
+function genEx(W,n){const out=[];const p=shuf(W);const mk=(w,rev)=>{const o=shuf([w,...shuf(W.filter(x=>x!==w)).slice(0,2)]);return{t:"qcm",q:rev?`Que veut dire « ${w[0]} » ?`:`Comment dit-on « ${w[2]} » ?`,o:o.map(x=>rev?x[2]:x[0]),a:o.indexOf(w),why:`${w[0]} (se prononce ${w[1]}) = ${w[2]}.`}};
+ for(let k=0;k<n;k++)out.push(mk(p[k%p.length],k%2===1));
+ out.splice(Math.min(2,out.length),0,{t:"match",q:"Associe chaque mot à sa traduction",p:shuf(W).slice(0,4).map(w=>[w[2],w[0]]),why:"Bien joué, ces mots reviendront dans tes révisions."});
+ const s=W.filter(w=>w[0].split(" ").length<=2);if(s.length){const w=s[Math.floor(Math.random()*s.length)];out.push({t:"write",q:`Traduis : « ${w[2]} »`,a:[w[0]],why:`${w[0]} se prononce ${w[1]}.`})}
+ return out}
 function lesson(l){
- const total=l.words.length+l.ex.length+1;let step=0;const {st,pb}=shell(l.title,total);
+ const prev=LESSONS.filter(x=>x.id<l.id).flatMap(x=>x.words);
+ const W=l.review?shuf(prev).slice(0,10):l.words;
+ const exs=l.review?genEx(prev,12):[...l.ex.filter(e=>!e.case),...genEx(W,5),...l.ex.filter(e=>e.case)];
+ l={...l,words:W,ex:exs};
+ const total=(l.review?0:l.words.length)+l.ex.length+1;let step=0;const {st,pb}=shell(l.title,total);
  let i=0,firstTry=0,run=0;
  const learn=()=>{pb(step);const w=l.words[i];
-  st.innerHTML=`<div class="kind">Découvrir · ${i+1}/${l.words.length}</div><div class="card word"><div class="w">${esc(w[0])}</div><div class="p">se prononce : ${esc(w[1])}</div><div class="f">${esc(w[2])}</div></div>${i===l.words.length-1?`<div class="note">${esc(l.note)}</div>`:""}<button class="btn" id="nx">${i<l.words.length-1?"Mot suivant":"Je m'entraîne"}</button>`;
+  st.innerHTML=`<div class="kind">Découvrir · ${i+1}/${l.words.length}</div><div class="card word"><div class="w">${esc(w[0])}</div><div class="p">se prononce : ${esc(w[1])}</div><div class="f">${esc(w[2])}</div></div>${i===l.words.length-1&&l.note?`<div class="note">${esc(l.note)}</div>`:""}<button class="btn" id="nx">${i<l.words.length-1?"Mot suivant":"Je m'entraîne"}</button>`;
   st.querySelector("#nx").onclick=()=>{step++;i++;i<l.words.length?learn():(i=0,practice())}};
  const practice=()=>{pb(step);const ex=l.ex[i];
   exercise(st,ex,(ok,skip)=>{step++;if(ok){firstTry++;run++}else run=0;
    if(skip||++i>=l.ex.length)recap();else practice()},{skip:run>=2&&i<l.ex.length-2})};
- const recap=()=>{pb(total);const was=S.done[l.id];S.done[l.id]=1;save();stats();
-  const next=LESSONS.find(x=>x.id===l.id+1);
+ const recap=()=>{pb(total);S.done[K(l)]=1;save();stats();
+  const next=LESSONS[LESSONS.findIndex(x=>x.id===l.id)+1];
   st.innerHTML=`<h2 style="font-size:32px;margin-top:10px">Leçon terminée</h2><p>${firstTry} bonne${firstTry>1?"s":""} réponse${firstTry>1?"s":""} du premier coup. Ces mots reviendront dans tes Racines du jour.</p>
   <div class="card"><div class="kind" style="margin-top:0">Retenir</div><ul class="recap">${l.words.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[2])}</span></li>`).join("")}</ul></div>
-  ${next&&firstTry>=l.ex.length?`<div class="note">Ça a l'air facile pour toi. Tu veux passer directement à « ${next.title} » ?</div><button class="btn" id="nl">Leçon suivante</button>`:""}
+  ${next&&firstTry>=l.ex.length?`<div class="note">Ça a l'air facile pour toi. Tu veux passer directement à « ${esc(next.title)} » ?</div><button class="btn" id="nl">Leçon suivante</button>`:""}
   <button class="btn ${next&&firstTry>=l.ex.length?"alt":""}" id="hm">Retour au parcours</button>`;
   st.querySelector("#hm").onclick=()=>tab("home");const nl=st.querySelector("#nl");if(nl)nl.onclick=()=>lesson(next)};
- learn();
+ l.review?(i=0,practice()):learn();
 }
-
 function vocabQ(pool,all){const w=pool[Math.floor(Math.random()*pool.length)],rev=Math.random()<.5;
  const others=shuf(all.filter(x=>x!==w)).slice(0,2);const o=shuf([w,...others]);
  return{t:"qcm",q:rev?`Que veut dire « ${w[0]} » ?`:`Comment dit-on « ${w[2]} » ?`,o:o.map(x=>rev?x[2]:x[0]),a:o.indexOf(w),why:`${w[0]} (${w[1]}) = ${w[2]}.`}}
-
 function daily(){
- const done=LESSONS.filter(l=>S.done[l.id]);const src=done.length?done:[LESSONS[0]];
+ const done=LESSONS.filter(l=>S.done[K(l)]&&l.words.length);const src=done.length?done:[LESSONS[0]];
  const all=src.flatMap(l=>l.words);const pick=shuf(all).slice(0,3);
  const qs=[...pick.map(w=>vocabQ([w],all)),vocabQ(all,all)];
  const total=pick.length+qs.length;let k=0;const {st,pb}=shell("Racines du jour",total);
@@ -284,12 +240,11 @@ function daily(){
   st.querySelector("#hm").onclick=()=>tab("home")};
  card();
 }
-
 function exam(){
- const done=LESSONS.filter(l=>S.done[l.id]);
+ const done=LESSONS.filter(l=>S.done[K(l)]&&l.words.length);
  if(!done.length){V.innerHTML=`<h2 class="sec">Examen blanc</h2><div class="card"><p style="margin:0">Termine au moins une leçon pour débloquer l'examen. Comme au code : 10 questions, et 8 bonnes réponses pour valider.</p></div><button class="btn" id="hm">Commencer la leçon 1</button>`;V.querySelector("#hm").onclick=()=>lesson(LESSONS[0]);return}
  const all=done.flatMap(l=>l.words);
- const qs=shuf([...shuf(done.flatMap(l=>l.ex.filter(e=>e.t==="qcm"))).slice(0,4)]);while(qs.length<10)qs.push(vocabQ(all,all));
+ const qs=shuf(done.flatMap(l=>l.ex.filter(e=>e.t==="qcm"))).slice(0,4);while(qs.length<10)qs.push(vocabQ(all,all));
  const res=[];const {st,pb}=shell("Examen",10);
  const ask=j=>{pb(j);exercise(st,qs[j],ok=>{res.push(ok);j+1<10?ask(j+1):end()},{silent:true});st.querySelector(".kind").textContent=`Question ${j+1}/10`};
  const end=()=>{pb(10);const n=res.filter(Boolean).length;S.best=Math.max(S.best||0,n);save();
@@ -299,30 +254,35 @@ function exam(){
   st.querySelector("#re").onclick=exam;st.querySelector("#hm").onclick=()=>tab("home")};
  ask(0);
 }
-
 function progress(){
- const n=Object.keys(S.done).length;
- V.innerHTML=`<h2 class="sec" style="margin-top:4px">Ton suivi en wolof</h2>
- <div class="grid2"><div class="card"><strong>${S.streak}</strong>jours de suite</div><div class="card"><strong>${learnedCount()}</strong>mots appris</div><div class="card"><strong>${n}/8</strong>leçons terminées</div><div class="card"><strong>${S.best||0}/10</strong>meilleur examen</div></div>
- <h2 class="sec">Niveau Découverte</h2><div class="bar"><i style="width:${Math.round(n/8*100)}%"></i></div>
- <ul class="recap">${LESSONS.map(l=>`<li><span>${l.id}. ${l.title}</span><b>${S.done[l.id]?"Terminée":"À faire"}</b></li>`).join("")}${LOCKED.map((t,i)=>`<li><span>${i+4}. ${t}</span><span style="color:var(--soft)">Bientôt</span></li>`).join("")}</ul>
+ const n=nDone();
+ V.innerHTML=`<h2 class="sec" style="margin-top:4px">Ton suivi en ${esc(LANG)}</h2>
+ <div class="grid2"><div class="card"><strong>${S.streak}</strong>jours de suite</div><div class="card"><strong>${learnedCount()}</strong>mots appris</div><div class="card"><strong>${n}/${LESSONS.length}</strong>leçons terminées</div><div class="card"><strong>${S.best||0}/10</strong>meilleur examen</div></div>
+ <h2 class="sec">Progression totale</h2><div class="bar"><i style="width:${LESSONS.length?Math.round(n/LESSONS.length*100):0}%"></i></div>
+ <ul class="recap">${LEVELS.map(v=>`<li><span>Niveau ${esc(v.nom)}</span><b>${v.lecons.length?v.lecons.filter(l=>S.done[K(l)]).length+"/"+v.lecons.length:"bientôt"}</b></li>`).join("")}</ul>
  <button class="btn alt" id="rs">Remettre ma progression à zéro</button>`;
- V.querySelector("#rs").onclick=()=>{S={done:{},best:0,streak:0,last:"",learned:0};save();stats();progress();toast("Progression remise à zéro.")};
+ V.querySelector("#rs").onclick=()=>{S={done:{},best:0,streak:0,last:"",learned:0,lang:LANG};save();stats();progress();toast("Progression remise à zéro.")};
 }
-
 function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
  document.querySelectorAll(".fb").forEach(x=>x.remove());window.scrollTo(0,0);
  ({home,daily,exam,stats:progress})[t]()}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-
 document.getElementById("langBtn").onclick=()=>{
  const s=document.createElement("div");s.className="sheet";
- s.innerHTML=`<div><h2 style="font-size:24px;margin-bottom:6px">Choisis ta langue</h2><p style="margin:0 0 14px;color:var(--soft)">36 langues prévues. Le wolof est ouvert, les autres arrivent.</p><div class="chips">${LANGS.map(l=>`<button class="chip ${l==="Wolof"?"on":""}">${l}</button>`).join("")}</div><button class="btn" id="cl">Fermer</button></div>`;
+ s.innerHTML=`<div><h2 style="font-size:24px;margin-bottom:6px">Choisis ta langue</h2><p style="margin:0 0 14px;color:var(--soft)">${LANGS.length} langues prévues. Celles entourées de vert sont déjà ouvertes.</p><div class="chips">${LANGS.map(l=>`<button class="chip ${l.nom===LANG?"on":""}" data-f="${esc(l.fichier||"")}" style="${l.fichier&&l.nom!==LANG?"border-color:var(--green2)":""}">${esc(l.nom)}</button>`).join("")}</div><button class="btn" id="cl">Fermer</button></div>`;
  document.body.appendChild(s);
- s.onclick=e=>{if(e.target===s||e.target.id==="cl")s.remove();else if(e.target.classList.contains("chip")&&!e.target.classList.contains("on"))toast(e.target.textContent+" : bientôt disponible.")};
+ s.onclick=e=>{if(e.target===s||e.target.id==="cl")s.remove();else if(e.target.classList.contains("chip")&&!e.target.classList.contains("on")){const f=e.target.dataset.f;if(!f)toast(e.target.textContent+" : bientôt disponible.");else{s.remove();loadLang(e.target.textContent,f)}}};
 };
-
-stats();home();
+async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u);return r.json()}
+async function loadLang(nom,f){
+ V.innerHTML=`<p style="padding:20px 0;color:var(--soft)">Chargement des leçons…</p>`;
+ try{const d=await getJSON("content/"+f);
+  LEVELS=await Promise.all(d.niveaux.map(async n=>({...n,lecons:n.fichier?(await getJSON("content/"+n.fichier)).lecons:[]})));
+  LESSONS=LEVELS.flatMap(n=>n.lecons);if(Array.isArray(d.anecdotes)&&d.anecdotes.length)FACTS[nom]=d.anecdotes;LANG=nom;S.lang=nom;save();
+  document.getElementById("langBtn").textContent=nom+" ▾";stats();tab("home");
+ }catch(e){V.innerHTML=`<div class="card"><p style="margin:0">Impossible de charger les leçons. Vérifie ta connexion et réessaie.</p></div>`}}
+(async()=>{try{LANGS=await getJSON("content/langues.json")}catch(e){LANGS=[{nom:"Wolof",fichier:"wolof.json"}]}
+ const c=LANGS.find(l=>l.nom===S.lang&&l.fichier)||LANGS.find(l=>l.fichier);await loadLang(c.nom,c.fichier)})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 }
 </script>
