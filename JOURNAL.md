@@ -1,5 +1,12 @@
 # Journal de ROOTS
 
+## 8 décembre 2026 – passage 4
+- Bambara (Découverte) : 7. Oui, non, pardon, 8. Moi, toi, nous (pronoms), 9. Manger et boire, 10. Au marché, 11. Les jours de la semaine, 12. Les moments de la journée, 13. Les verbes utiles, 14. Dire au revoir, 15. Bilan 1. Les 15 premières leçons du bambara sont terminées.
+- Nouvelle langue ouverte : Swahili (Tanzanie, Kenya, Ouganda, RD Congo), niveau Découverte : 1. Dire bonjour. Fichiers créés : content/swahili.json (avec 5 anecdotes) et content/swahili/decouverte.json.
+- Mots écartés faute de deux sources concordantes : en bambara « ayiwa » (d'accord), « basi tɛ » (pas de problème), « feere » (vendre), « dɔgɔya » (baisser le prix), « K'an bɛn kɔfɛ » (à plus tard), « anw » (forme forte de « nous ») ; en swahili « Hamjambo / Hatujambo » (formes du pluriel), gardées pour plus tard.
+- Wolof : 20 leçons. Lingala : 15 leçons. Bambara : 15 leçons. Swahili : 1 leçon. Total : 51 leçons, 4 langues ouvertes sur 37.
+- Sources : Peace Corps Mali – An Introduction to Bambara et Kalanden ka Gafe (version Coast Systems), An ka taa – cours de bambara (kalan.ankataa.com : expressions essentielles, pronoms, jours, au revoir et bénédictions, dialogue « thirsty market »), Bamadaba – dictionnaire du Corpus bambara de référence, dictionnaire bambara Bailleul (MSU, Bambara 005), Omniglot (bambara et swahili), Wikibooks – verbes bambara, Universal Dependencies – treebank bambara, 101languages (bambara, repas), Dialect – guide des phrases bambara (recoupé), Wiktionnaire (dumuni), Wikitravel (jours), Dombrowski et Zappa 2024 (bénédictions mandingues) ; Northwestern University – Salamu za Kiswahili, University of Wisconsin – LCTL Swahili greetings, Encyclopædia Britannica (langue swahili), Nations unies et Inalco (Journée mondiale du kiswahili), The Standard Kenya (7 juillet).
+
 ## 8 décembre 2026 – passage 3
 - Lingala (Découverte) : 12. Les moments de la journée, 13. Les verbes utiles, 14. Poser des questions, 15. Bilan 1. Les 15 premières leçons du lingala sont terminées.
 - Nouvelle langue ouverte : Bambara (Mali), niveau Découverte : 1. Dire bonjour, 2. Se présenter, 3. Compter de 1 à 10, 4. Compter jusqu'à 1 000, 5. La famille, 6. Prendre des nouvelles. Fichiers créés : content/bambara.json (avec 5 anecdotes) et content/bambara/decouverte.json.
