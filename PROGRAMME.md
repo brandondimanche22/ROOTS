@@ -1,0 +1,57 @@
+# ROOTS – Programme des cours
+
+Chaque langue suit le même programme scolaire : 4 niveaux de 30 leçons, soit 120 leçons par langue. Les leçons 15 et 30 de chaque niveau sont des bilans. Les numéros de leçon se suivent d'un niveau à l'autre : 1 à 30 pour Découverte, 31 à 60 pour Débutant, 61 à 90 pour Intermédiaire et 91 à 120 pour Avancé.
+
+## Niveau Découverte (A1) – leçons 1 à 30
+1. Dire bonjour
+2. Se présenter
+3. Compter de 1 à 10
+4. Compter jusqu'à 1 000
+5. La famille
+6. Prendre des nouvelles
+7. Oui, non, pardon
+8. Moi, toi, nous (pronoms)
+9. Manger et boire
+10. Au marché
+11. Les jours de la semaine
+12. Les moments de la journée
+13. Les verbes utiles
+14. Dire au revoir
+15. Bilan 1
+16. L'alphabet et la prononciation
+17. Les articles
+18. Le pluriel
+19. Les couleurs
+20. Le corps
+21. La maison
+22. Les vêtements
+23. Les mois et les saisons
+24. Dire l'heure
+25. Les métiers
+26. Les animaux
+27. En ville et dans les transports
+28. Poser des questions (qui, quoi, où, quand, comment, combien)
+29. Dire ce qu'on aime et ce qu'on n'aime pas
+30. Bilan du niveau Découverte
+
+## Niveau Débutant (A2) – leçons 31 à 60
+31. Le parfait (action accomplie) 32. Le présent en cours 33. La négation 34. Le futur 35. Mettre l'accent sur une action 36. Donner un ordre (impératif) 37. Mon, ton, son (possessifs) 38. L'argent et les prix 39. Chez le médecin 40. Au téléphone 41. Demander son chemin 42. Au restaurant 43. Les fêtes 44. Les salutations respectueuses aux aînés 45. Bilan 46. La météo 47. À l'école 48. Au travail 49. Les sentiments 50. Raconter sa journée 51. Parler du passé 52. Inviter quelqu'un 53. Le mariage 54. Le baptême 55. Le sport 56. La musique et la danse 57. Dialogue au marché 58. Dialogue en famille 59. Premiers proverbes 60. Bilan du niveau Débutant
+
+## Niveau Intermédiaire (B1) – leçons 61 à 90
+Raconter une histoire, comparer, donner son avis, exprimer une condition, le voyage, la santé, la cuisine, l'histoire du pays, les grandes figures, l'artisanat, la ville et le village, les traditions, les contes, les médias, le langage des jeunes, les expressions imagées, deux bilans (75 et 90).
+
+## Niveau Avancé (B2) – leçons 91 à 120
+Proverbes et leur sens, la musique (thèmes et artistes, jamais de paroles protégées), lecture de textes simples, débats, l'humour, les registres de langue, la diaspora, les métiers modernes, l'écriture officielle de la langue, deux bilans (105 et 120).
+
+## Avancement
+- Wolof : Découverte 20/30 (leçons 1 à 20).
+- Lingala : Découverte 11/30 (leçons 1 à 11, avec un découpage adapté : 6 = pronoms, 7 = politesse, 8 = repas, 9 = marché, 10 = jours, 11 = au revoir).
+- Toutes les autres langues : 0.
+
+## Ordre de production
+Priorité : ouvrir toutes les langues avant d'approfondir.
+1. Niveau Découverte, leçons 1 à 15 (avec un bilan en 15), pour chaque langue, dans cet ordre : Wolof (fait), Lingala (11/15), Bambara, Swahili, Arabe marocain (darija), Soninké, Dioula, Comorien, Créole martiniquais, Créole guadeloupéen, Créole haïtien, Créole réunionnais, Créole guyanais, Arabe algérien (darija), Arabe littéraire, Peul, Kabyle, Yoruba, Haoussa, Baoulé, Mooré, Shimaoré, Kikongo, Sango, Douala, Fang, Igbo, Twi, Éwé, Fon, Amharique, Oromo, Somali, Zoulou, Xhosa, Shona, Malgache.
+2. Puis leçons 16 à 30 du niveau Découverte, langue par langue, dans le même ordre.
+3. Puis le niveau Débutant (31 à 60), puis Intermédiaire, puis Avancé, toujours dans le même ordre.
+
+Les thèmes s'adaptent à chaque langue : fêtes, plats et culture des pays où elle est parlée. Une langue n'a pas forcément les mêmes 15 leçons que le wolof : suivre le programme en l'adaptant (par exemple l'alphabet arabe pour l'arabe littéraire). Garder l'avancement ci-dessus à jour.
