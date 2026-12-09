@@ -51,15 +51,18 @@ Proverbes et leur sens, la musique (thèmes et artistes, jamais de paroles prot�
 - Arabe marocain (darija) : Découverte 15/30 (leçons 1 à 15, dans l'ordre du programme ; 15 = bilan 1).
 - Soninké : Découverte 15/30 (leçons 1 à 15, avec un découpage adapté : 7 = oui, non et les questions, 8 = pronoms, 9 = manger, boire et faire le marché, 10 = jours, 11 = moments de la journée, 12 = verbes utiles, 13 = la maison et le village, 14 = au revoir, 15 = bilan 1).
 - Dioula : Découverte 15/30 (leçons 1 à 15, dans l'ordre du programme ; 15 = bilan 1).
+- Comorien (shingazidja, Grande Comore) : Découverte 10/30 (leçons 1 à 10, avec un découpage adapté : 9 = manger, boire et faire le marché, 10 = jours de la semaine). Restent pour le prochain passage : 11. Les moments de la journée, 12. Les verbes utiles, 13. La maison, 14. Dire au revoir, 15. Bilan 1.
 - Toutes les autres langues : 0.
-- Total : 110 leçons, 7 langues ouvertes sur 37.
+- Total : 120 leçons, 8 langues ouvertes sur 37.
 
 ## Ordre de production
 Priorité : ouvrir toutes les langues avant d'approfondir.
-1. Niveau Découverte, leçons 1 à 15 (avec un bilan en 15), pour chaque langue, dans cet ordre : Wolof (fait), Lingala (fait), Bambara (fait), Swahili (fait), Arabe marocain (darija) (fait), Soninké (fait), Dioula (fait), Comorien, Créole martiniquais, Créole guadeloupéen, Créole haïtien, Créole réunionnais, Créole guyanais, Arabe algérien (darija), Arabe littéraire, Peul, Kabyle, Yoruba, Haoussa, Baoulé, Mooré, Shimaoré, Kikongo, Sango, Douala, Fang, Igbo, Twi, Éwé, Fon, Amharique, Oromo, Somali, Zoulou, Xhosa, Shona, Malgache.
+1. Niveau Découverte, leçons 1 à 15 (avec un bilan en 15), pour chaque langue, dans cet ordre : Wolof (fait), Lingala (fait), Bambara (fait), Swahili (fait), Arabe marocain (darija) (fait), Soninké (fait), Dioula (fait), Comorien (en cours), Créole martiniquais, Créole guadeloupéen, Créole haïtien, Créole réunionnais, Créole guyanais, Arabe algérien (darija), Arabe littéraire, Peul, Kabyle, Yoruba, Haoussa, Baoulé, Mooré, Shimaoré, Kikongo, Sango, Douala, Fang, Igbo, Twi, Éwé, Fon, Amharique, Oromo, Somali, Zoulou, Xhosa, Shona, Malgache.
 2. Puis leçons 16 à 30 du niveau Découverte, langue par langue, dans le même ordre.
 3. Puis le niveau Débutant (31 à 60), puis Intermédiaire, puis Avancé, toujours dans le même ordre.
 
 Les thèmes s'adaptent à chaque langue : fêtes, plats et culture des pays où elle est parlée. Une langue n'a pas forcément les mêmes 15 leçons que le wolof : suivre le programme en l'adaptant (par exemple l'alphabet arabe pour l'arabe littéraire). Garder l'avancement ci-dessus à jour.
 
 Note pour le comorien : il existe quatre variantes (shingazidja, shindzuani, shimwali, shimaoré). Le shimaoré a sa propre entrée ; pour « Comorien », partir du shingazidja (Grande Comore) et le dire dans la note de la leçon 1. Sources possibles : Omniglot (nombres en shingazidja), Wikipédia, Inalco, cours « Urongoa shingazidja ! », Orelc.
+
+Mots déjà vérifiés en shingazidja et gardés pour les leçons 11 à 14 : djana (hier), lewo (aujourd'hui), masihu (la nuit, le soir), uona (voir), hwenda (aller, marcher), ukantsi (s'asseoir, rester), hunwa (boire), urongoa (parler), Hodi / Karibu (à la porte), Lala-unono (au revoir, d'après Orelc ; « kwaheri » est marqué par Orelc comme propre aux autres îles).
