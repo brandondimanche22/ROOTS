@@ -49,13 +49,13 @@ Proverbes et leur sens, la musique (thèmes et artistes, jamais de paroles prot�
 - Bambara : Découverte 15/30 (leçons 1 à 15, dans l'ordre du programme ; 15 = bilan 1).
 - Swahili : Découverte 15/30 (leçons 1 à 15, dans l'ordre du programme ; 15 = bilan 1).
 - Arabe marocain (darija) : Découverte 15/30 (leçons 1 à 15, dans l'ordre du programme ; 15 = bilan 1).
-- Soninké : Découverte 1/30 (leçon 1).
+- Soninké : Découverte 11/30 (leçons 1 à 11, avec un découpage adapté : 7 = oui, non et les questions, 8 = pronoms, 9 = manger, boire et faire le marché, 10 = jours, 11 = moments de la journée ; à faire : 12 = verbes utiles, 13 = la maison et la ville, 14 = au revoir, 15 = bilan 1).
 - Toutes les autres langues : 0.
-- Total : 81 leçons, 6 langues ouvertes sur 37.
+- Total : 91 leçons, 6 langues ouvertes sur 37.
 
 ## Ordre de production
 Priorité : ouvrir toutes les langues avant d'approfondir.
-1. Niveau Découverte, leçons 1 à 15 (avec un bilan en 15), pour chaque langue, dans cet ordre : Wolof (fait), Lingala (fait), Bambara (fait), Swahili (fait), Arabe marocain (darija) (fait), Soninké (1/15), Dioula, Comorien, Créole martiniquais, Créole guadeloupéen, Créole haïtien, Créole réunionnais, Créole guyanais, Arabe algérien (darija), Arabe littéraire, Peul, Kabyle, Yoruba, Haoussa, Baoulé, Mooré, Shimaoré, Kikongo, Sango, Douala, Fang, Igbo, Twi, Éwé, Fon, Amharique, Oromo, Somali, Zoulou, Xhosa, Shona, Malgache.
+1. Niveau Découverte, leçons 1 à 15 (avec un bilan en 15), pour chaque langue, dans cet ordre : Wolof (fait), Lingala (fait), Bambara (fait), Swahili (fait), Arabe marocain (darija) (fait), Soninké (11/15), Dioula, Comorien, Créole martiniquais, Créole guadeloupéen, Créole haïtien, Créole réunionnais, Créole guyanais, Arabe algérien (darija), Arabe littéraire, Peul, Kabyle, Yoruba, Haoussa, Baoulé, Mooré, Shimaoré, Kikongo, Sango, Douala, Fang, Igbo, Twi, Éwé, Fon, Amharique, Oromo, Somali, Zoulou, Xhosa, Shona, Malgache.
 2. Puis leçons 16 à 30 du niveau Découverte, langue par langue, dans le même ordre.
 3. Puis le niveau Débutant (31 à 60), puis Intermédiaire, puis Avancé, toujours dans le même ordre.
 
