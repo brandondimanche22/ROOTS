@@ -1,5 +1,12 @@
 # Journal de ROOTS
 
+## 9 décembre 2026 – passage 5
+- Swahili (Découverte) : 2. Se présenter, 3. Compter de 1 à 10, 4. Compter jusqu'à 1 000, 5. La famille, 6. Prendre des nouvelles, 7. Oui, non, pardon, 8. Moi, toi, nous (pronoms), 9. Manger et boire, 10. Au marché, 11. Les jours de la semaine.
+- « Hamjambo / Hatujambo » (mis de côté au passage 4) sont maintenant confirmés par plusieurs sources et ajoutés à la leçon 6.
+- Mots écartés faute de deux sources concordantes : « Ufaransa » (France), « Nimefurahi kukufahamu » / « Nimefurahi kukutana nawe » (enchanté, deux formes différentes selon les sources), « mume / mme » (mari, orthographe différente selon les sources), « maziwa » (lait), « mwanafunzi » (élève). Les jours de la page « 200 words » de Boston University n'ont pas été utilisés : leurs traductions sont décalées d'un jour.
+- Wolof : 20 leçons. Lingala : 15 leçons. Bambara : 15 leçons. Swahili : 11 leçons. Total : 61 leçons, 4 langues ouvertes sur 37.
+- Sources : University of Kansas – Kiswahili (leçons 8, 14, 15 et 23 ; glossaire de l'OLRC), Baylor University – Elementary Swahili I (présentations, âge, famille, marché), Northwestern University – Salamu za Kiswahili et famille, University of Wisconsin – LCTL Resources (salutations, « Kula chakula », « Twende sokoni »), Boston University African Language Program (nombres, nourriture, personnes), National African Language Resource Center – manuel de swahili, Five College Center for the Study of World Languages – expressions utiles (Tanzanie), University of Essex – initiation au swahili, Omniglot (nombres, phrases, jours), Wiktionnaire (njaa).
+
 ## 8 décembre 2026 – passage 4
 - Bambara (Découverte) : 7. Oui, non, pardon, 8. Moi, toi, nous (pronoms), 9. Manger et boire, 10. Au marché, 11. Les jours de la semaine, 12. Les moments de la journée, 13. Les verbes utiles, 14. Dire au revoir, 15. Bilan 1. Les 15 premières leçons du bambara sont terminées.
 - Nouvelle langue ouverte : Swahili (Tanzanie, Kenya, Ouganda, RD Congo), niveau Découverte : 1. Dire bonjour. Fichiers créés : content/swahili.json (avec 5 anecdotes) et content/swahili/decouverte.json.
