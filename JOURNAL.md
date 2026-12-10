@@ -225,4 +225,4 @@
 - Wolof, niveau Découverte : 15 leçons (14 leçons et 1 bilan).
 - Langues prévues : 37. Langues avec des leçons : 1 (wolof).
 - Total : 15 leçons.
-- Sources principales : Boston University, African Language Program (Boston University, African Language Program (nombres, famille, jours, nourriture), Université de Montpellier – Initiation au wolof (pluriel), Inalco, Omniglot, Wiktionnaire.
+- Sources principales : Boston University, African Language Program (nombres, famille, jours, nourriture), Université de Montpellier – Initiation au wolof (pluriel), Inalco, Omniglot, Wiktionnaire.
