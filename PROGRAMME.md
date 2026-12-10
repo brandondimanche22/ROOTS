@@ -33,3 +33,6 @@ Chaque langue suit le même programme scolaire : 4 niveaux de 30 leçons, soit 1
 28. Poser des questions (qui, quoi, où, quand, comment, combien)
 29. Dire ce qu'on aime et ce qu'on n'aime pas
 30. Bilan du niveau Découverte
+
+## Niveau Débutant (A2) – leçons 31 à 60
+31. Le parfait (action accomplie) 32. Le présent en cours 33. La négation 34. Le futur 35. Mettre l'accent sur une action 36. Donner un ordre (impératif) 37. Mon, ton, son (possessifs) 38. L'argent et les prix 39. Chez le médecin 40. Au téléphone 41. Demander son chemin 42. Au restaurant 43. Les fêtes 44. Les salutations respectueuses aux aînés 45. Bilan 46. La météo 47. À l'école 48. Au travail 49. Les sentiments 50. Raconter sa journée 51. Parler du passé 52. Inviter quelqu'un 53. Le mariage 54. Le baptême 55. Le sport 56. La musique et la danse 57. Dialogue au marché 58. Dialogue en famille 59. Premiers proverbes 60. Bilan du niveau Débutant
